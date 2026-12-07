@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator valuta · srednji kurs NBS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5eff'/><text x='16' y='22' font-size='17' font-family='system-ui' font-weight='700' text-anchor='middle' fill='white'>¤</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1>Kalkulator valuta</h1>
+        <p class="status" id="status" aria-live="polite">Učitavam kursnu listu…</p>
+      </div>
+      <div class="controls">
+        <label class="date-field">
+          <span>Datum kursne liste</span>
+          <input type="date" id="date">
+        </label>
+        <button type="button" class="button" id="sync">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/></svg>
+          <span>Sinhronizuj</span>
+        </button>
+      </div>
+    </header>
+
+    <p class="alert" id="alert" role="alert" hidden></p>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Iznosi</h2>
+        <div class="row-head" aria-hidden="true">
+          <span>Iznos</span><span>Valuta</span>
+        </div>
+        <ul class="rows" id="rows"></ul>
+        <button type="button" class="add" id="add-row">+ Dodaj valutu</button>
+      </section>
+
+      <section class="card result" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 id="result-title">Ukupno u</h2>
+          <label class="visually-hidden" for="target">Izlazna valuta</label>
+          <select id="target" class="target"></select>
+        </div>
+        <output class="total" id="total" aria-live="polite">–</output>
+
+        <h3>Pojedinačne konverzije</h3>
+        <ul class="breakdown" id="breakdown"></ul>
+      </section>
+    </div>
+
+    <details class="card table-card">
+      <summary>Cela kursna lista <span id="rate-count"></span></summary>
+      <table class="rates">
+        <thead>
+          <tr><th>Oznaka</th><th>Valuta</th><th class="num">Važi za</th><th class="num">Srednji kurs (RSD)</th></tr>
+        </thead>
+        <tbody id="rate-table"></tbody>
+      </table>
+    </details>
+
+    <footer class="footer">
+      Izvor: <a id="source" href="https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/CurrentMiddleRate" target="_blank" rel="noopener">Narodna banka Srbije, zvanični srednji kurs dinara</a>
+    </footer>
+  </main>
+
+  <template id="row-template">
+    <li class="row">
+      <input class="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Iznos">
+      <select class="currency" aria-label="Valuta"></select>
+      <button type="button" class="remove" aria-label="Ukloni red" title="Ukloni">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
